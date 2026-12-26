@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "hidenpcs",
+  "version": "${version}",
+  "name": "Hide Server NPCs",
+  "description": "Toggles visibility of server NPCs with a keybind.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.hidenpcs.HideNpcsClient"
+    ]
+  },
+  "mixins": [
+    "hidenpcs.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
