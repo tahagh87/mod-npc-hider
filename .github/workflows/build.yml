@@ -1,0 +1,26 @@
+name: Build Hide Server NPCs Mod
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Sync latest Fabric versions for 1.21.11
+        run: |
+          python3 - \<\< 'EOF'
+          import json, re, urllib.request
+
+          mc = "1.21.11"
+          with open("gradle.properties", "r",—
